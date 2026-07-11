@@ -1,0 +1,40 @@
+{
+  "name": "customer-sentiment-monitoring-pipeline",
+  "storage": "/mnt/pipelines/customer_sentiment",
+  "target": "sentiment_analytics",
+  "continuous": true,
+  "development": false,
+  "photon": true,
+  "edition": "ADVANCED",
+  "channel": "CURRENT",
+  "libraries": [
+    { "notebook": { "path": "/Repos/sentiment_pipeline/01_bronze_layer" } },
+    { "notebook": { "path": "/Repos/sentiment_pipeline/02_silver_layer" } },
+    { "notebook": { "path": "/Repos/sentiment_pipeline/03_gold_layer" } }
+  ],
+  "clusters": [
+    {
+      "label": "default",
+      "autoscale": {
+        "min_workers": 2,
+        "max_workers": 8,
+        "mode": "ENHANCED"
+      },
+      "node_type_id": "Standard_DS3_v2",
+      "spark_conf": {
+        "spark.databricks.delta.schema.autoMerge.enabled": "true"
+      }
+    }
+  ],
+  "configuration": {
+    "pipelines.applyChangesPreviewEnabled": "true"
+  },
+  "notifications": [
+    {
+      "email_recipients": ["data-eng-alerts@company.com"],
+      "alerts": ["on-update-failure", "on-flow-failure"]
+    }
+  ]
+}
+*Author*
+#abhishek dhingra
